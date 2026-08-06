@@ -1466,7 +1466,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
     var pp=_G[_sF][_sG],_f1=_sF[0],_f2=_sF.length>1?_sF[1]:'',_r1f=_F[_f1]||1,_r2f=_f2?(_F[_f2]||1):1;
     var _a0=_v(pp[0]),_a1=_v(pp[1])*_r1f,_a2=_v(pp[2]),_a3=pp[3]?_v(pp[3])*_r2f:0,_a4=pp[4]?_v(pp[4]):0;
     var _sm=Math.round(_a0+_a1+_a2+_a3+_a4),_sm2=Math.round(_sm*_K.x),_gf=(_sF==='BA'||_sF==='BB')?_K.p:_K.q;
-    var _m3=Math.round(_j*(_MP/_BU)/1e6*1000)/1000,_fin=Math.round(Math.round((_sm2+_gf)*_m3)*_K.y*_K.z),_mq=Math.ceil(_K.m/(_j*.001));
+    var _m3=Math.round(_j*(_MP/_BU)/1e6*1000)/1000,_fin=Math.round(Math.round((_sm2+_gf)*_m3)*_K.y*_K.z),_mq=Math.ceil(_K.m/(_j*.001))*_BU;
     _sR(_fin,_mq,_jn);
     _pH({L:L,W:W,H:H,F:_sF,G:_sG,price:_fin,moq:_mq,jn:_jn});
   }
