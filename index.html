@@ -478,7 +478,14 @@ input,select,textarea{font:inherit}
   font-size:11px;color:rgba(255,255,255,.5);
   background:rgba(255,255,255,.1);padding:3px 10px;border-radius:20px;
 }
-.board-list{list-style:none}
+.board-list{
+  list-style:none;
+  max-height:262px;           /* 5건 + 6번째 행 일부가 살짝 보여 '더 있음'을 암시 */
+  overflow-y:auto;overscroll-behavior:contain;
+  scrollbar-width:thin;scrollbar-color:var(--g400) transparent;
+}
+.board-list::-webkit-scrollbar{width:6px}
+.board-list::-webkit-scrollbar-thumb{background:var(--g400);border-radius:3px}
 .board-item{
   display:grid;grid-template-columns:60px 100px 1fr 90px;
   gap:0;align-items:center;
@@ -1241,7 +1248,6 @@ input,select,textarea{font:inherit}
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="12" height="12" rx="2" stroke="rgba(255,255,255,.7)" stroke-width="1.3"/><path d="M4 5h6M4 7.5h4" stroke="rgba(255,255,255,.7)" stroke-width="1.3" stroke-linecap="round"/></svg>
           견적 문의 게시판
         </div>
-        <span class="board-toolbar-count" id="boardCount">총 5건</span>
       </div>
 
       <ul class="board-list" id="boardList"></ul>
@@ -1251,7 +1257,7 @@ input,select,textarea{font:inherit}
           📝 견적 문의 작성하기
           <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5h9m0 0L7.5 3M11 6.5 7.5 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
-        <div class="board-notice">🔒 모든 문의는 비밀글로 처리되며 작성자 본인과 라미패키지 담당자만 확인할 수 있습니다.</div>
+        <div class="board-notice">🔒 모든 문의는 비밀글로 처리되며 라미패키지 담당자만 확인할 수 있습니다.</div>
       </div>
     </div>
   </div>
@@ -1670,7 +1676,7 @@ document.getElementById('iqForm').addEventListener('submit',async e=>{
 
     // ⑤ 게시판 즉시 반영 + 5초 후 시트 데이터 갱신
     savePost({
-      company : d.company,
+      company : maskCompany(d.company),   // 원본 회사명은 저장/표시하지 않음
       subject : d.subject || d.message.split('\n')[0].slice(0,40),
       date    : formatDateKR(d.timestamp)
     });
@@ -1722,7 +1728,10 @@ function formatDateKR(d) {
 }
 function maskCompany(name) {
   if(!name) return '○○○';
-  return name.trim().charAt(0) + '○○○';
+  return Array.from(String(name).trim())[0] + '○○○';   // 이미 마스킹된 값('삼○○○')에도 동일 결과
+}
+function escHtml(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
 // Google Sheets에서 게시판 데이터 가져오기
@@ -1747,7 +1756,6 @@ async function fetchBoardFromSheet() {
 // sheetPosts: Google Sheets에서 받은 데이터 (있으면 우선 사용)
 function renderBoard(sheetPosts) {
   const list  = document.getElementById('boardList');
-  const count = document.getElementById('boardCount');
   if (!list) return;
 
   const LOCK = `<span class="bi-lock"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><rect x="1.5" y="4.5" width="7" height="5" rx="1" stroke="#8A94A0" stroke-width="1.1"/><path d="M3 4.5V3a2 2 0 0 1 4 0v1.5" stroke="#8A94A0" stroke-width="1.1" stroke-linecap="round"/></svg></span>`;
@@ -1756,16 +1764,14 @@ function renderBoard(sheetPosts) {
 
   if (sheetPosts && sheetPosts.length > 0) {
     // Google Sheets 데이터 우선 표시
-    combined = sheetPosts.slice(0, 5).map(p => ({ ...p, isSheet: true }));
-    if (count) count.textContent = `총 ${sheetPosts.length}건`;
+    combined = sheetPosts.slice(0, 30).map(p => ({ ...p, isSheet: true }));
   } else {
     // 폴백: localStorage + 플레이스홀더
     const userPosts = loadUserPosts();
     combined = [
       ...userPosts.map(p => ({ ...p, isUser: true })),
       ...PLACEHOLDER_POSTS.map(p => ({ ...p, isUser: false }))
-    ].slice(0, 5);
-    if (count) count.textContent = `총 ${userPosts.length + PLACEHOLDER_POSTS.length}건`;
+    ].slice(0, 30);
   }
 
   list.innerHTML = combined.map((p, i) => {
@@ -1775,8 +1781,8 @@ function renderBoard(sheetPosts) {
       : (p.isSheet && i === 0 ? `<span style="font-size:9px;background:rgba(22,163,74,.12);color:#166534;border-radius:3px;padding:1px 5px;font-weight:700;margin-left:4px">최신</span>` : '');
     return `<li class="board-item">
       <span class="bi-no">${no}</span>
-      <span class="bi-company">${p.company || '○○○'}</span>
-      <span class="bi-title">${LOCK}<span class="bi-title-text">${p.subject || '(제목 없음)'}</span>${badge}</span>
+      <span class="bi-company">${escHtml(maskCompany(p.company))}</span>
+      <span class="bi-title">${LOCK}<span class="bi-title-text">${escHtml(p.subject || '(제목 없음)')}</span>${badge}</span>
       <span class="bi-date">${p.date || ''}</span>
     </li>`;
   }).join('');
