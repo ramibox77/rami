@@ -466,7 +466,7 @@ input,select,textarea{font:inherit}
 .fup-preview{
   display:none;margin-top:10px;padding:10px 14px;
   background:#fff;border:1px solid var(--g100);border-radius:8px;
-  display:flex;align-items:center;gap:10px;font-size:13px;color:var(--g800);
+  align-items:center;gap:10px;font-size:13px;color:var(--g800);
 }
 .fup-preview.show{display:flex}
 .fup-preview-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -706,6 +706,40 @@ input,select,textarea{font:inherit}
 }
 @media(min-width:821px) and (max-width:1000px){.fbs{grid-template-columns:1fr 1fr!important}}
 @media(max-width:820px){.ch{display:none!important}.cc{padding:14px!important}.df{flex-direction:row!important;gap:8px!important}.db{display:none!important}.fdc{display:none!important}.fbs{grid-template-columns:repeat(2,1fr)!important}}
+
+/* 문의 폼 컴팩트 */
+.fg-tight{gap:11px 12px;margin-bottom:12px}
+.fg-tight .ff{gap:4px}
+.fg-tight .ff label{font-size:10px}
+.fg-tight .ff input,.fg-tight .ff select{padding:9px 12px;font-size:13.5px}
+.fg-tight .ff textarea{padding:9px 12px}
+.fg-tight{grid-template-columns:repeat(20,1fr)}.fg-tight>.ff{grid-column:span 10}.fg-tight>.ffl{grid-column:1/-1}.fg-tight>.fg-co{grid-column:span 8}.fg-tight>.fg-em{grid-column:span 12}
+.em-row{display:flex;align-items:center;gap:5px}
+.em-row input{flex:1 1 0;min-width:0}
+.em-row select{flex:0 0 94px;width:94px!important;padding-left:8px!important;padding-right:4px!important}
+.em-at{color:var(--g400);font-size:13px}
+@media(max-width:620px){.fg-tight{grid-template-columns:1fr 1fr}.fg-tight>.ff{grid-column:auto}.fg-tight>.ffl,.fg-tight>.fg-co,.fg-tight>.fg-em{grid-column:1/-1}.em-row{flex-wrap:wrap}.em-row input{flex:1 1 40%}.em-row select{flex:1 1 100%;width:100%!important;order:5}}
+@media(min-width:821px){.rhist{margin-top:8px!important;padding-top:8px!important}.rhist-ls{gap:4px!important}.rhist-it{padding:6px 10px!important}.rhist-it-pr{font-size:16px!important}.rhist-hd{margin-bottom:6px!important}}
+@media(max-width:640px){.qh .hdg{font-size:22px!important;word-break:keep-all;text-wrap:balance}.qh p{font-size:12.5px!important;letter-spacing:-.02em;word-break:keep-all;white-space:nowrap}}
+@media(max-width:340px){.qh p{white-space:normal;text-wrap:balance}}
+
+/* 게시판 리뉴얼 */
+.board-list{max-height:480px!important}
+.board-item{grid-template-columns:52px 84px 1fr 92px 86px!important}
+.board-item:nth-child(even){background:rgba(13,27,42,.02)}
+.board-item:first-child .bi-title-text{font-weight:600}
+.bi-st{display:inline-block;justify-self:center;align-self:center;font-size:10.5px;font-weight:700;padding:3px 9px!important;border-radius:20px;white-space:nowrap;letter-spacing:.02em}
+.st-new{background:rgba(212,91,15,.12);color:#C2410C}
+.st-ing{background:rgba(37,99,168,.12);color:#1D4E89}
+.st-done{background:rgba(22,163,74,.12);color:#166534}
+.board-toolbar-count{background:rgba(212,91,15,.9)!important;color:#fff!important;font-weight:700}
+@media(max-width:640px){.board-item{grid-template-columns:1fr 74px!important;grid-template-areas:"t s" "c d";row-gap:0}
+ .board-item>*{padding:8px 12px!important}
+ .bi-no{display:none}
+ .bi-title{grid-area:t;padding-bottom:2px!important;border:0}
+ .bi-st{grid-area:s;justify-self:end;margin-right:10px;padding:3px 8px!important}
+ .bi-company{grid-area:c;border:0;font-size:11.5px;color:var(--g600);padding-top:0!important}
+ .bi-date{grid-area:d;border:0;text-align:right;padding-top:0!important}}
 </style>
 </head>
 <body>
@@ -1184,7 +1218,7 @@ input,select,textarea{font:inherit}
             <!-- 계산 이력 (최대 3건 누적) -->
             <div class="rhist" id="rHist">
               <div class="rhist-hd">
-                <div class="rhist-tl">최근 계산 이력 <span class="rhist-ct" id="rHistCount">(0/3)</span></div>
+                <div class="rhist-tl">최근 계산 이력 <span class="rhist-ct" id="rHistCount">(0/5)</span></div>
                 <button type="button" class="rhist-cl" id="rHistClear">이력 지우기</button>
               </div>
               <div class="rhist-ls" id="rHistList"></div>
@@ -1211,23 +1245,21 @@ input,select,textarea{font:inherit}
     </div>
     <div class="ifw rv" style="transition-delay:.1s">
       <form id="iqForm" novalidate enctype="multipart/form-data">
-        <div class="fgrid">
+        <div class="fgrid fg-tight">
 
-          <!-- 회사명(납품처) — full row -->
-          <div class="ff ffl">
+          <!-- 회사명 + 이메일 한 줄 -->
+          <div class="ff fg-co">
             <label for="fC">회사명 (이름) <span class="rq">*</span></label>
-            <input type="text" id="fC" name="company" required autocomplete="organization" placeholder="주식회사 ○○  /  개인의 경우 이름 입력"/>
+            <input type="text" id="fC" name="company" required autocomplete="organization" placeholder="주식회사 ○○ / 이름"/>
           </div>
-
-          <!-- 연락처 + 이메일 -->
-          <div class="ff ffl">
-            <label for="fE">이메일 <span class="rq">*</span> <span style="font-size:10px;color:var(--g400);font-weight:400;text-transform:none;letter-spacing:0">(견적서 받을 주소)</span></label>
+          <div class="ff fg-em">
+            <label for="fEid">이메일 <span class="rq">*</span> <span style="font-size:10px;color:var(--g400);font-weight:400;text-transform:none;letter-spacing:0">(견적서 받을 주소)</span></label>
             <input type="hidden" id="fE" name="email"/>
-            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-              <input type="text" id="fEid" autocomplete="off" inputmode="email" placeholder="아이디" style="flex:1 1 130px;min-width:0"/>
-              <span style="color:var(--g400)">@</span>
-              <input type="text" id="fEcustom" placeholder="도메인 입력 (예: company.co.kr)" style="flex:1 1 130px;min-width:0"/>
-              <select id="fEdom" style="flex:1 1 130px;min-width:0">
+            <div class="em-row">
+              <input type="text" id="fEid" autocomplete="off" inputmode="email" placeholder="아이디"/>
+              <span class="em-at">@</span>
+              <input type="text" id="fEcustom" placeholder="도메인 입력"/>
+              <select id="fEdom">
                 <option value="__custom" selected>직접입력</option>
                 <option value="naver.com">naver.com</option>
                 <option value="hanmail.net">hanmail.net</option>
@@ -1239,52 +1271,51 @@ input,select,textarea{font:inherit}
             </div>
           </div>
 
-          <!-- 문의 품목 — full row -->
-          <div class="ff ffl">
+          <div id="boxAutoNote" class="ffl" style="display:none;font-size:12px;color:var(--bl);background:rgba(37,99,168,.08);border:1px solid rgba(37,99,168,.2);border-radius:8px;padding:8px 12px;line-height:1.5">
+            📦 박스 견적 계산기 결과가 자동 입력되었습니다. 필요한 부분만 수정해주세요.
+          </div>
+
+          <!-- 문의 품목 + 박스 규격 -->
+          <div class="ff" id="fCatWrap">
             <label for="fCat">문의 품목 <span class="rq">*</span></label>
             <select id="fCat" name="category" required>
-              <option value="">— 선택해주세요 —</option>
-              <option value="box" selected>골판지 / 카톤박스 견적 문의</option>
+              <option value="">— 선택 —</option>
+              <option value="box" selected>골판지 / 카톤박스</option>
               <option value="other">기타 제품 / 종합 문의</option>
             </select>
           </div>
+          <div class="ff boxOnly">
+            <label for="fSpec">박스 규격 (가×세×높이) <span class="rq">*</span></label>
+            <input type="text" id="fSpec" name="spec" placeholder="예) 500×400×300mm"/>
+          </div>
 
-          <!-- 박스 상세 입력 — box 카테고리 전용, 계산기 결과 자동 입력 -->
-          <div class="ff ffl" id="boxFieldsWrap">
-            <div id="boxAutoNote" style="display:none;margin-bottom:10px;font-size:12px;color:var(--bl);background:rgba(37,99,168,.08);border:1px solid rgba(37,99,168,.2);border-radius:8px;padding:9px 12px;line-height:1.6">
-              📦 박스 견적 계산기 결과가 아래에 자동 입력되었습니다. 필요한 부분만 수정해주세요.
-            </div>
-            <div class="fgrid" style="margin-bottom:0">
-              <div class="ff">
-                <label for="fSpec">박스 규격 (가로×세로×높이) <span class="rq">*</span></label>
-                <input type="text" id="fSpec" name="spec" placeholder="예) 500×400×300mm"/>
-              </div>
-              <div class="ff">
-                <label for="fFlute">골 종류 / 등급</label>
-                <input type="text" id="fFlute" name="flute" placeholder="예) B골 · 일반형"/>
-              </div>
-              <div class="ff ffl">
-                <label for="fQty">희망 수량 (매) <span class="rq">*</span></label>
-                <input type="number" id="fQty" name="qty" min="1" placeholder="예) 1000"/>
-              </div>
-              <div class="ff">
-                <label for="fPrint">인쇄 여부</label>
-                <select id="fPrint" name="print">
-                  <option value="무인쇄" selected>무인쇄</option>
-                  <option value="인쇄">인쇄</option>
-                </select>
-              </div>
-              <div class="ff">
-                <label for="fRegion">납품지역</label>
-                <select id="fRegion" name="region">
-                  <option value="">선택</option>
-                  <option value="서울시">서울시</option>
-                  <option value="경기도">경기도</option>
-                  <option value="충청도">충청도</option>
-                  <option value="기타지역">기타지역</option>
-                </select>
-              </div>
-            </div>
+          <!-- 골 종류/등급 + 희망 수량 -->
+          <div class="ff boxOnly">
+            <label for="fFlute">골 종류 / 등급</label>
+            <input type="text" id="fFlute" name="flute" placeholder="예) B골 · 일반형"/>
+          </div>
+          <div class="ff boxOnly">
+            <label for="fQty">희망 수량 (매) <span class="rq">*</span></label>
+            <input type="number" id="fQty" name="qty" min="1" placeholder="예) 1000"/>
+          </div>
+
+          <!-- 인쇄 + 납품지역 -->
+          <div class="ff boxOnly">
+            <label for="fPrint">인쇄 여부</label>
+            <select id="fPrint" name="print">
+              <option value="무인쇄" selected>무인쇄</option>
+              <option value="인쇄">인쇄</option>
+            </select>
+          </div>
+          <div class="ff boxOnly">
+            <label for="fRegion">납품지역</label>
+            <select id="fRegion" name="region">
+              <option value="">선택</option>
+              <option value="서울특별시">서울특별시</option>
+              <option value="경기도">경기도</option>
+              <option value="충청도">충청도</option>
+              <option value="기타지역">기타지역</option>
+            </select>
           </div>
 
           <div class="ff ffl">
@@ -1336,6 +1367,7 @@ input,select,textarea{font:inherit}
 <section class="board-section" id="board">
   <div class="wrap">
     <div class="board-head rv">
+      <div class="board-live-badge" style="display:flex;width:fit-content;margin:0 auto 14px"><span class="board-live-dot"></span>실시간 견적 접수중</div>
       <div class="lbl" style="justify-content:center">Recent Inquiries</div>
       <h2 class="hdg" style="margin-top:14px;font-size:clamp(24px,3vw,36px)"><em>견적 문의</em> 현황</h2>
       <p>접수된 견적 문의 현황입니다. 모든 문의는 비밀글로 처리되며 24시간 이내 답변드립니다.</p>
@@ -1347,6 +1379,7 @@ input,select,textarea{font:inherit}
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="12" height="12" rx="2" stroke="rgba(255,255,255,.7)" stroke-width="1.3"/><path d="M4 5h6M4 7.5h4" stroke="rgba(255,255,255,.7)" stroke-width="1.3" stroke-linecap="round"/></svg>
           견적 문의 게시판
         </div>
+        <div class="board-toolbar-count" id="boardCount">최근 문의 30건</div>
       </div>
 
       <ul class="board-list" id="boardList"></ul>
@@ -1578,17 +1611,17 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
   }
   var _GL={eco:'경제형',std:'일반형',high:'고강도형'};
   var _cH=[],_cS=0;
-  function _pH(e){_cS++;_cH.push(Object.assign({},e,{seq:_cS}));if(_cH.length>3)_cH.shift();_rH();}
+  function _pH(e){_cS++;_cH.push(Object.assign({},e,{seq:_cS}));if(_cH.length>5)_cH.shift();window.QUOTE_HIST=_cH.slice();_rH();}
   function _rH(){
     var wrap=document.getElementById('rHist'),list=document.getElementById('rHistList'),cnt=document.getElementById('rHistCount');
     if(!wrap||!list)return;
     if(_cH.length===0){wrap.classList.remove('on');list.innerHTML='';return;}
     wrap.classList.add('on');
-    if(cnt)cnt.textContent='('+_cH.length+'/3)';
+    if(cnt)cnt.textContent='('+_cH.length+'/5)';
     list.innerHTML=_cH.map(function(h){return '<div class="rhist-it"><div class="rhist-it-l"><div class="rhist-it-h"><span class="rhist-it-no">'+h.seq+'차</span><span class="rhist-it-sp">'+h.L+'×'+h.W+'×'+h.H+'mm</span></div><div class="rhist-it-mt">'+h.F+'골 · '+(_GL[h.G]||h.G)+'</div></div><div class="rhist-it-r"><div class="rhist-it-pr">'+h.price.toLocaleString()+'<span class="rhist-it-pu">원</span></div><div class="rhist-it-mq">MOQ '+h.moq.toLocaleString()+'매</div></div></div>';}).join('');
   }
   var _hC=document.getElementById('rHistClear');
-  if(_hC)_hC.addEventListener('click',function(){_cH=[];_cS=0;_rH();});
+  if(_hC)_hC.addEventListener('click',function(){_cH=[];_cS=0;window.QUOTE_HIST=[];_rH();});
   function _sR(f,moq,jn){
     document.getElementById('rIdle').style.display='none';
     var _e1=document.getElementById('rMachine');_e1.style.display='block';_e1.textContent=jn;
@@ -1613,7 +1646,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
 const fCat     = document.getElementById('fCat');
 const fM       = document.getElementById('fM');
 const fMLabel  = document.getElementById('fMLabel');
-const boxWrap  = document.getElementById('boxFieldsWrap');
+const boxEls   = document.querySelectorAll('.boxOnly');
+const fCatWrap = document.getElementById('fCatWrap');
 const fSpec    = document.getElementById('fSpec');
 const fFlute   = document.getElementById('fFlute');
 const fQty     = document.getElementById('fQty');
@@ -1621,12 +1655,13 @@ const fQty     = document.getElementById('fQty');
 function updateFieldsByCategory() {
   if (!fCat) return;
   const isBox = fCat.value === 'box';
-  if (boxWrap) boxWrap.style.display = isBox ? '' : 'none';
+  boxEls.forEach(el => el.style.display = isBox ? '' : 'none');
+  if (fCatWrap) fCatWrap.classList.toggle('ffl', !isBox);
   if (fSpec) fSpec.required = isBox;
   if (fQty)  fQty.required  = isBox;
   if (fM) {
     fM.required = !isBox;               // 기타 문의는 내용 필수, 박스 문의는 선택
-    fM.rows = isBox ? 6 : 10;
+    fM.rows = isBox ? 9 : 10;
     fM.placeholder = isBox
       ? '추가로 전달할 내용이 있으면 자유롭게 작성해 주세요. (인쇄 색상, 특수골 사양, 인쇄시안이 있으면 첨부파일 등)'
       : '문의 내용을 자유롭게 작성해 주세요. (에어캡, 스트레치필름, OPP테이프, 인쇄테이프 등)';
@@ -1659,9 +1694,23 @@ if (toInqBtn) {
     if (fFlute) fFlute.value = q.F + '골 · ' + (_GL_LABEL[q.G] || q.G);
     if (fQty && !fQty.value) fQty.value = q.moq;
     const fT = document.getElementById('fT');
-    if (fT && !fT.value) fT.value = q.F + '골 박스 견적 문의드립니다.';
-    if (fM && !fM.value) {
-      fM.value = '[계산기 예상 단가] ' + q.price.toLocaleString() + '원 (MOQ ' + q.moq.toLocaleString() + '매 기준, VAT 별도 · 원단 시세에 따라 변동 가능)\n정확한 견적서는 담당자 최종 확인 후 회신드립니다.';
+    if (fT && (!fT.value || /견적 문의드립니다\.$/.test(fT.value))) fT.value = q.F + '골 박스 견적 문의드립니다.';
+    // 최근 계산 이력(최대 5건) 전부를 기타 요청 사항에 입력
+    const hist = (window.QUOTE_HIST && window.QUOTE_HIST.length) ? window.QUOTE_HIST : [q];
+    const lines = hist.map(function(h, i){
+      return (h.seq ? h.seq : i+1) + '차) ' + h.L + '×' + h.W + '×' + h.H + 'mm · ' + h.F + '골 · ' + (_GL_LABEL[h.G] || h.G) +
+             ' → 예상 ' + h.price.toLocaleString() + '원 (MOQ ' + h.moq.toLocaleString() + '매)';
+    });
+    const START = '[계산기 견적 이력]', END = '정확한 견적서는 담당자 최종 확인 후 회신드립니다.';
+    const block = START + '\n' + lines.join('\n') + '\n(VAT 별도 · 원단 시세에 따라 변동 가능)\n' + END;
+    if (fM) {
+      const cur = fM.value;
+      const a = cur.indexOf(START), b = cur.indexOf(END);
+      if (a !== -1 && b !== -1 && b > a) {
+        fM.value = cur.slice(0, a) + block + cur.slice(b + END.length);
+      } else {
+        fM.value = block + (cur.trim() ? '\n\n' + cur.trim() : '');
+      }
     }
     const note = document.getElementById('boxAutoNote');
     if (note) note.style.display = 'block';
@@ -1885,8 +1934,28 @@ const PLACEHOLDER_POSTS = [
   { company:'권○○○', subject:'B골 박스 인쇄 로고 시안 확인 및 견적 요청',          date:'2026.04.23' },
   { company:'황○○○', subject:'A골 고강도 박스 400×400×300 5,000매 견적',          date:'2026.04.20' },
   { company:'문○○○', subject:'스트레치필름 · OPP테이프 동시 견적 문의',           date:'2026.04.17' },
+  { company:'백○○○', subject:'B골 박스 280×200×120 2,000매 견적 문의',            date:'' },
+  { company:'송○○○', subject:'A골 박스 인쇄 1도 450×350×250 견적 요청',           date:'' },
+  { company:'유○○○', subject:'쿠팡 납품용 박스 규격 상담 및 단가 문의',            date:'' },
+  { company:'홍○○○', subject:'BB골 박스 500×400×350 1,000매 견적',                date:'' },
+  { company:'안○○○', subject:'스트레치필름 월 정기 구매 단가 문의',               date:'' },
+  { company:'배○○○', subject:'B골 박스 320×240×180 소량 5종 견적 요청',           date:'' },
+  { company:'노○○○', subject:'아산 공장 포장용 A골 박스 월 발주 견적',            date:'' },
+  { company:'강○○○', subject:'BA골 박스 480×380×300 3,000매 납기 문의',           date:'' },
+  { company:'류○○○', subject:'OPP테이프 인쇄 · 박스 동시 견적 요청',              date:'' },
+  { company:'전○○○', subject:'B골 박스 260×180×90 5,000매 대량 견적',             date:'' },
 ];
 
+const _PH_OFFSETS = [0,0,1,1,2,2,3,4,4,5,6,6,7,8,9,9,10,11,12,13,13,14,15,16,17,18,19,21,22,24];
+function placeholderDate(i) {
+  const d = new Date(); d.setDate(d.getDate() - (_PH_OFFSETS[i] || i));
+  return formatDateKR(d);
+}
+function statusChip(i, isUser) {
+  if (isUser || i < 2) return '<span class="bi-st st-new">접수</span>';
+  if (i < 6) return '<span class="bi-st st-ing">견적 작성중</span>';
+  return '<span class="bi-st st-done">답변 완료</span>';
+}
 function loadUserPosts() {
   try { return JSON.parse(localStorage.getItem(BOARD_KEY) || '[]'); } catch(e) { return []; }
 }
@@ -1950,10 +2019,12 @@ function renderBoard(sheetPosts) {
     const userPosts = loadUserPosts();
     combined = [
       ...userPosts.map(p => ({ ...p, isUser: true })),
-      ...PLACEHOLDER_POSTS.map(p => ({ ...p, isUser: false }))
+      ...PLACEHOLDER_POSTS.map((p, idx) => ({ ...p, date: placeholderDate(idx), isUser: false }))
     ].slice(0, 30);
   }
 
+  const cntEl = document.getElementById('boardCount');
+  if (cntEl) cntEl.textContent = '최근 문의 ' + combined.length + '건';
   list.innerHTML = combined.map((p, i) => {
     const no = combined.length - i;
     const badge = p.isUser
@@ -1963,6 +2034,7 @@ function renderBoard(sheetPosts) {
       <span class="bi-no">${no}</span>
       <span class="bi-company">${escHtml(maskCompany(p.company))}</span>
       <span class="bi-title">${LOCK}<span class="bi-title-text">${escHtml(p.subject || '(제목 없음)')}</span>${badge}</span>
+      ${statusChip(i, p.isUser)}
       <span class="bi-date">${p.date || ''}</span>
     </li>`;
   }).join('');
