@@ -133,9 +133,21 @@ input,select,textarea{font:inherit}
 .nmb .bar1,.nmb .bar2,.nmb .bar3{transition:transform .25s ease,opacity .2s ease}
 /* HERO */
 .hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
-.hbg{position:absolute;inset:0;z-index:0;background-image:url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1920&q=80');background-size:cover;background-position:center}
+.hbg{position:absolute;inset:0;z-index:0;overflow:hidden;background:#0d1f18}
+.hbg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;filter:saturate(1.08) brightness(.92);animation:heroKen 32s ease-in-out infinite,heroFade 32s ease-in-out infinite;will-change:transform,opacity}
+.hbg img:nth-child(1){animation-delay:0s,0s}
+.hbg img:nth-child(2){animation-delay:8s,8s}
+.hbg img:nth-child(3){animation-delay:16s,16s}
+.hbg img:nth-child(4){animation-delay:24s,24s}
+@keyframes heroFade{0%{opacity:0}3%{opacity:1}22%{opacity:1}28%{opacity:0}100%{opacity:0}}
+@keyframes heroKen{0%{transform:scale(1.06) translate(0,0)}50%{transform:scale(1.14) translate(-1.2%,-.8%)}100%{transform:scale(1.22) translate(-2%,-1.4%)}}
 .hov{position:absolute;inset:0;z-index:1;background:linear-gradient(105deg,rgba(30,82,66,.92) 0%,rgba(30,82,66,.75) 50%,rgba(30,82,66,.5) 100%)}
-.hc{position:relative;z-index:2;padding:calc(var(--nh) + 60px) var(--pd) 100px;max-width:var(--mx);margin:0 auto;width:100%}
+.hswp{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
+.hswp::before,.hswp::after{content:'';position:absolute;top:-30%;left:-45%;width:34%;height:170%;transform:rotate(12deg);mix-blend-mode:screen}
+.hswp::before{background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0) 42%,rgba(255,255,255,.22) 49%,rgba(255,255,255,.34) 50%,rgba(255,255,255,.22) 51%,rgba(255,255,255,0) 58%,rgba(255,255,255,0) 100%);animation:hswp1 8s ease-in-out infinite}
+.hswp::after{background:linear-gradient(100deg,rgba(207,142,62,0) 0%,rgba(207,142,62,0) 44%,rgba(207,142,62,.24) 50%,rgba(207,142,62,0) 56%,rgba(207,142,62,0) 100%);animation:hswp1 12s ease-in-out infinite;animation-delay:3s}
+@keyframes hswp1{0%{left:-45%;opacity:0}8%{opacity:1}42%{left:120%;opacity:1}52%{left:120%;opacity:0}100%{left:120%;opacity:0}}
+.hc{position:relative;z-index:3;padding:calc(var(--nh) + 60px) var(--pd) 100px;max-width:var(--mx);margin:0 auto;width:100%}
 .hlbl{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--or);margin-bottom:22px}
 .hlbl::before{content:'';width:24px;height:2px;background:var(--or)}
 .htitle{font-family:'Noto Serif KR',serif;font-size:clamp(38px,6vw,74px);font-weight:500;line-height:1.1;letter-spacing:-.025em;color:#fff;margin-bottom:26px;max-width:780px}
@@ -150,7 +162,7 @@ input,select,textarea{font:inherit}
 .hsi{padding:22px 26px;background:rgba(30,82,66,.55);backdrop-filter:blur(8px)}
 .hsn{font-family:'DM Serif Display',serif;font-style:italic;font-size:38px;color:#fff;line-height:1;margin-bottom:5px}
 .hsl{font-size:11.5px;color:rgba(255,255,255,.5);letter-spacing:.04em}
-.hscr{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:7px;animation:hb 2.5s ease infinite}
+.hscr{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:7px;animation:hb 2.5s ease infinite}
 .hscr span{font-size:10px;letter-spacing:.15em;color:rgba(255,255,255,.35);text-transform:uppercase}
 @keyframes hb{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(7px)}}
 @media(max-width:640px){.hst{display:none}}
@@ -853,6 +865,20 @@ input,select,textarea{font:inherit}
 .nc{background:#CC7A1F!important;color:#fff!important;text-shadow:0 1px 1px rgba(60,30,0,.3)!important;box-shadow:0 0 0 1px rgba(255,255,255,.22) inset,0 6px 18px rgba(204,122,31,.4)!important}
 .nc:hover{background:#DB8A2B!important;color:#fff!important;box-shadow:0 0 0 1px rgba(255,255,255,.3) inset,0 10px 24px rgba(204,122,31,.5)!important}
 .nc:active{background:#BB6E19!important}
+
+/* 제품소개 — 흰색 배경 */
+.products{background:#fff!important}
+.pcard{border-color:#E3E8E3!important;box-shadow:0 2px 8px rgba(23,62,50,.06)}
+.ptabs{border-bottom-color:#E3E8E3!important}
+
+/* 상단 견적 버튼 — 작게 + 은은한 그라데이션 */
+.nc{padding:8px 16px!important;font-size:13px!important;gap:5px!important;border-radius:7px!important;
+  background:linear-gradient(135deg,#D98F32 0%,#C26F17 100%)!important;
+  box-shadow:0 0 0 1px rgba(255,255,255,.2) inset,0 4px 12px rgba(194,111,23,.35)!important}
+.nc .nc-ic{font-size:13px}
+.nc .nc-ar{font-size:16px}
+.nc:hover{background:linear-gradient(135deg,#E69C3D 0%,#CF7B1F 100%)!important;box-shadow:0 0 0 1px rgba(255,255,255,.28) inset,0 6px 16px rgba(194,111,23,.45)!important}
+.nc:active{background:linear-gradient(135deg,#C9822A,#B5651A)!important}
 </style>
 </head>
 <body>
@@ -903,7 +929,7 @@ input,select,textarea{font:inherit}
       <a href="#quote">박스견적</a>
       <a href="#inq">문의</a>
     </div>
-    <a href="#quote" class="nc"><span class="nc-ic" aria-hidden="true">📦</span>박스 견적 계산<span class="nc-ar" aria-hidden="true">›</span></a>
+    <a href="#quote" class="nc">박스 견적 계산<span class="nc-ar" aria-hidden="true">›</span></a>
     <button class="nmb" id="mBtn" aria-label="메뉴 열기" aria-expanded="false">
       <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
         <line class="bar1" x1="3" y1="6" x2="19" y2="6" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
@@ -916,8 +942,14 @@ input,select,textarea{font:inherit}
 
 <!-- HERO -->
 <header class="hero" id="top">
-  <div class="hbg" id="hbg"></div>
+  <div class="hbg" id="hbg">
+    <img src="images/hero-01.jpg" alt="라미패키지 물류창고 내부, 작업자들이 박스를 포장하는 모습"/>
+    <img src="images/hero-02.jpg" alt="포장 완료된 박스를 싣고 이동하는 라미패키지 배송 차량"/>
+    <img src="images/hero-03.jpg" alt="골판지 박스가 정리된 라미패키지 물류센터 선반"/>
+    <img src="images/hero-04.jpg" alt="컨베이어 벨트에서 박스를 포장하는 라미패키지 작업자들"/>
+  </div>
   <div class="hov"></div>
+  <div class="hswp"></div>
   <div class="hc">
     <div class="hlbl">B2B Packaging Solutions</div>
     <h1 class="htitle">B2B 부자재 유통의<br/>기준을 만들어가는<br/><em>RAMI Package</em></h1>
